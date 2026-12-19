@@ -1,19 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Clock,
-  PenLine,
-  Play,
-  Sparkles,
-  Star,
-  TrendingUp,
-} from "lucide-react";
+import { Play, Sparkles, Star, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { useApp } from "@/components/providers/AppProvider";
-import { AI_EVALUATION, BRAND, UNIVERSITY_LOGOS } from "@/data/mockData";
+import { BRAND, UNIVERSITY_LOGOS } from "@/data/mockData";
 import { initials } from "@/lib/utils";
 
 const PEERS: { name: string; gradient: string }[] = [
@@ -31,15 +24,8 @@ const BANDS: { skill: string; value: number; bar: string }[] = [
   { skill: "Speaking", value: 79, bar: "from-accent-green to-accent-blue" },
 ];
 
-const ATTENDEES: { name: string; gradient: string }[] = [
-  { name: "Dhruv Patel", gradient: "from-accent-blue to-accent-sky" },
-  { name: "Ananya Deshpande", gradient: "from-brand-400 to-brand-600" },
-  { name: "Ritwik Sharma", gradient: "from-accent-violet to-accent-lilac" },
-];
-
 export function Hero() {
   const { openCounseling, openQuiz } = useApp();
-  const feedbackCriteria = AI_EVALUATION.criteria.slice(0, 2);
 
   return (
     <section
@@ -156,14 +142,14 @@ export function Hero() {
           {/* ---------------------------------------------------------- */}
           {/* Right: dashboard preview                                   */}
           {/* ---------------------------------------------------------- */}
-          <div className="relative min-h-[30rem] sm:min-h-[32rem] lg:col-span-6">
+          <div className="relative lg:col-span-6">
             <div
               aria-hidden="true"
               className="absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-200/40 blur-3xl sm:h-96 sm:w-96"
             />
 
             {/* Score predictor */}
-            <div className="card-base relative mx-auto mt-6 w-full max-w-md rounded-3xl p-5 shadow-card sm:mt-10">
+            <div className="card-base relative mx-auto w-full max-w-md rounded-3xl p-5 shadow-card">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-400">
@@ -211,64 +197,6 @@ export function Hero() {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            {/* AI feedback — floating top right */}
-            <div className="pointer-events-none absolute -top-2 right-0 w-56 rotate-3 animate-float sm:w-64 lg:-right-4">
-              <div className="card-base rounded-2xl p-4 shadow-lift">
-                <p className="flex items-center gap-2 text-sm font-bold text-ink">
-                  <PenLine className="h-4 w-4 text-brand-600" aria-hidden="true" />
-                  AI feedback ready
-                </p>
-                <p className="mt-2 truncate text-xs text-ink-500">
-                  {AI_EVALUATION.response}
-                </p>
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {feedbackCriteria.map((criterion) => (
-                    <li
-                      key={criterion.label}
-                      className="rounded-full bg-brand-50 px-2 py-1 text-[0.65rem] font-bold text-brand-700 ring-1 ring-inset ring-brand-200"
-                    >
-                      {criterion.label} · {criterion.score}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Live class — floating bottom left */}
-            <div
-              className="absolute bottom-0 left-0 w-60 -rotate-2 animate-float sm:w-64 lg:-left-6"
-              style={{ animationDelay: "1.8s" }}
-            >
-              <div className="card-base rounded-2xl p-4 shadow-lift">
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-600">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  Live class · tonight
-                </p>
-                <p className="mt-2 text-sm font-bold text-ink">
-                  Task 2 essays: holding a position
-                </p>
-                <p className="mt-0.5 text-xs text-ink-500">
-                  with Priya Raghavan · Band 8.5
-                </p>
-                <div className="mt-3 flex items-center justify-between gap-2">
-                  <ul className="flex items-center" aria-label="Attendees">
-                    {ATTENDEES.map((person) => (
-                      <li
-                        key={person.name}
-                        className={`-ml-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br ${person.gradient} text-[0.6rem] font-bold text-white ring-2 ring-white first:ml-0`}
-                      >
-                        <span aria-hidden="true">{initials(person.name)}</span>
-                        <span className="sr-only">{person.name}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold text-white">
-                    Join
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
         </div>

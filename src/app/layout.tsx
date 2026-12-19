@@ -11,15 +11,14 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "ForeignPrep — IELTS, TOEFL, GRE & GMAT prep with a study abroad desk",
+  title: "Isnora IELTS — IELTS, TOEFL & PTE Academic coaching",
   description:
-    "Live classes, adaptive mock tests and AI feedback for IELTS, TOEFL, PTE, Duolingo, GRE, GMAT and SAT — plus university shortlisting, SOP review and visa guidance.",
+    "1-on-1 mentorship, AI practice tests and SOP & LOR review for IELTS, TOEFL and PTE Academic.",
   keywords: [
     "IELTS coaching",
     "TOEFL preparation",
-    "GRE classes",
-    "GMAT Focus",
-    "study abroad counselling",
+    "PTE Academic coaching",
+    "SOP and LOR review",
   ],
 };
 

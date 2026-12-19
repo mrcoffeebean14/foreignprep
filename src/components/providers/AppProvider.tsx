@@ -15,7 +15,7 @@ import { CounselingModal } from "@/components/modals/CounselingModal";
 import { CurriculumModal } from "@/components/modals/CurriculumModal";
 import { PlanModal } from "@/components/modals/PlanModal";
 import { DiagnosticQuizModal } from "@/components/modals/DiagnosticQuizModal";
-import type { BillingCycle, Plan, Program } from "@/data/mockData";
+import type { Plan, Program } from "@/data/mockData";
 
 type AuthTab = "signin" | "signup";
 
@@ -23,7 +23,7 @@ type AppContextValue = {
   openAuth: (tab?: AuthTab) => void;
   openCounseling: () => void;
   openCurriculum: (program: Program) => void;
-  openPlan: (plan: Plan, cycle: BillingCycle) => void;
+  openPlan: (plan: Plan) => void;
   openQuiz: () => void;
   toast: (message: string, tone?: ToastItem["tone"]) => void;
 };
@@ -40,10 +40,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [authTab, setAuthTab] = useState<AuthTab | null>(null);
   const [counselingOpen, setCounselingOpen] = useState(false);
   const [curriculum, setCurriculum] = useState<Program | null>(null);
-  const [planState, setPlanState] = useState<{
-    plan: Plan;
-    cycle: BillingCycle;
-  } | null>(null);
+  const [planState, setPlanState] = useState<Plan | null>(null);
   const [quizOpen, setQuizOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const toastId = useRef(0);
@@ -67,8 +64,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       openAuth: (tab: AuthTab = "signin") => setAuthTab(tab),
       openCounseling: () => setCounselingOpen(true),
       openCurriculum: (program: Program) => setCurriculum(program),
-      openPlan: (plan: Plan, cycle: BillingCycle) =>
-        setPlanState({ plan, cycle }),
+      openPlan: (plan: Plan) => setPlanState(plan),
       openQuiz: () => setQuizOpen(true),
       toast,
     }),
@@ -106,8 +102,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
       <PlanModal
         open={planState !== null}
-        plan={planState?.plan ?? null}
-        cycle={planState?.cycle ?? "monthly"}
+        plan={planState}
         onClose={() => setPlanState(null)}
         onConfirm={(plan) => {
           setPlanState(null);
