@@ -13,7 +13,7 @@ import {
   Target,
   Wallet,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, formatINR } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Container, SectionHeading } from "@/components/ui/Section";
@@ -51,12 +51,12 @@ const TIMELINE_STEPS = [
 ];
 
 const PLAN_REASONS: Record<string, string> = {
-  "self-paced":
-    "Your gap is small enough to close with drills and mocks on your own clock.",
-  "pro-live":
-    "A gap this size moves fastest with daily live classes plus unlimited AI feedback.",
-  elite:
-    "A long runway deserves a dedicated mentor and the admissions desk working in parallel.",
+  "solo-2w":
+    "Your gap is small enough to close in a focused fortnight with a trainer.",
+  "solo-1m":
+    "A gap this size moves fastest with a month of 1-on-1 sessions plus AI practice tests.",
+  "solo-3m":
+    "A long runway deserves three months with a dedicated mentor.",
 };
 
 export function EligibilityCalculator() {
@@ -78,8 +78,7 @@ export function EligibilityCalculator() {
     const capped = rawWeeks > 24;
     const weeks = capped ? 24 : rawWeeks;
 
-    const planId =
-      weeks <= 4 ? "self-paced" : weeks <= 10 ? "pro-live" : "elite";
+    const planId = weeks <= 2 ? "solo-2w" : weeks <= 4 ? "solo-1m" : "solo-3m";
     const plan = PLANS.find((p) => p.id === planId) ?? PLANS[1];
 
     let cursor = 1;
@@ -362,17 +361,17 @@ export function EligibilityCalculator() {
                       </motion.p>
                     </AnimatePresence>
                   </div>
-                  <Badge tone="brand">{result.plan.bestFor}</Badge>
+                  <Badge tone="brand">{formatINR(result.plan.price)}</Badge>
                 </div>
                 <p className="mt-2 text-sm text-white/70">
-                  {PLAN_REASONS[result.plan.id] ?? result.plan.tagline}
+                  {PLAN_REASONS[result.plan.id]}
                 </p>
                 <Button
                   variant="secondary"
                   size="sm"
                   className="mt-4"
                   iconRight={<ArrowRight className="h-4 w-4" />}
-                  onClick={() => openPlan(result.plan, "complete")}
+                  onClick={() => openPlan(result.plan)}
                 >
                   See what this plan includes
                 </Button>

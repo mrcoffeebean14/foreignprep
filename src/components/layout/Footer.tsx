@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
+import Image from "next/image";
 import {
-  GraduationCap,
   Phone,
   Mail,
   MapPin,
@@ -18,10 +18,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { useApp } from "@/components/providers/AppProvider";
 import { isEmail } from "@/lib/utils";
 import { BRAND, FOOTER_COLUMNS, LEGAL_LINKS } from "@/data/mockData";
+import logo from "@/assets/isnora-logo.png";
 
 const SOCIALS = [
   { label: "Chat with us on WhatsApp", Icon: MessageCircle },
-  { label: "Read the ForeignPrep blog", Icon: Globe },
+  { label: `Read the ${BRAND.name} blog`, Icon: Globe },
   { label: "Join our student community", Icon: Users },
   { label: "Email our admissions team", Icon: Mail },
   { label: "Call our counsellors", Icon: Phone },
@@ -55,20 +56,14 @@ export function Footer() {
       <Container className="py-16 md:py-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600">
-                <GraduationCap className="h-6 w-6 text-white" aria-hidden="true" />
-              </span>
-              <span className="text-xl font-extrabold tracking-[-0.02em] text-white">
-                {BRAND.name}
-              </span>
-            </div>
+            <span className="inline-flex rounded-2xl bg-white px-4 py-2">
+              <Image src={logo} alt={BRAND.name} className="h-14 w-auto" />
+            </span>
 
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-              We coach ambitious students through the entire journey abroad: test prep
-              scored by AI within the hour, mentors who have sat the exams themselves,
-              and application support that ends in an offer letter. One team, from your
-              first mock to visa day.
+              We coach students for IELTS, TOEFL and PTE Academic: AI practice tests
+              scored within the hour, 1-on-1 mentors who have sat the exams themselves,
+              and SOP &amp; LOR review when you are ready to apply.
             </p>
 
             <ul className="mt-7 space-y-3.5 text-sm">
@@ -124,7 +119,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-8">
-            <div className="grid grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-3">
               {FOOTER_COLUMNS.map((column) => (
                 <div key={column.heading}>
                   <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white">

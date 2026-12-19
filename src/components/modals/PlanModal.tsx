@@ -1,30 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronDown, Loader2, Shield, X } from "lucide-react";
+import { Loader2, Shield } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Modal, ModalHeader } from "@/components/ui/Modal";
-import { BILLING_CYCLES } from "@/data/mockData";
-import type { BillingCycle, Plan } from "@/data/mockData";
+import type { Plan } from "@/data/mockData";
 import { formatINR } from "@/lib/utils";
 
 export function PlanModal({
   open,
   plan,
-  cycle,
   onClose,
   onConfirm,
 }: {
   open: boolean;
   plan: Plan | null;
-  cycle: BillingCycle;
   onClose: () => void;
   onConfirm: (plan: Plan) => void;
 }) {
-  const [activeCycle, setActiveCycle] = useState<BillingCycle>(cycle);
-  const [showExcluded, setShowExcluded] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -34,10 +28,8 @@ export function PlanModal({
       timer.current = null;
     }
     if (!open) return;
-    setActiveCycle(cycle);
-    setShowExcluded(false);
     setSubmitting(false);
-  }, [open, cycle]);
+  }, [open]);
 
   useEffect(() => {
     return () => {
@@ -45,12 +37,8 @@ export function PlanModal({
     };
   }, []);
 
-  const cycleObj =
-    BILLING_CYCLES.find((c) => c.id === activeCycle) ?? BILLING_CYCLES[0];
-  const price = plan ? Math.round(plan.basePrice * cycleObj.multiplier) : 0;
+  const price = plan ? plan.price : 0;
   const gst = Math.round(price * 0.18);
-  const included = plan ? plan.features.filter((f) => f.included) : [];
-  const excluded = plan ? plan.features.filter((f) => !f.included) : [];
 
   const handleConfirm = () => {
     if (!plan || submitting) return;
@@ -75,113 +63,26 @@ export function PlanModal({
               <h4 className="text-lg font-extrabold text-ink">{plan.name}</h4>
               {plan.popular ? <Badge tone="brand">Most popular</Badge> : null}
             </div>
-            <p className="mt-1.5 text-sm leading-relaxed text-ink-500">
-              {plan.tagline}
-            </p>
 
             <div className="mt-5 rounded-2xl border border-ink-300/20 bg-surface-muted p-5">
               <div className="flex flex-wrap items-end gap-2">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={price}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-3xl font-extrabold text-ink sm:text-4xl"
-                  >
-                    {formatINR(price)}
-                  </motion.span>
-                </AnimatePresence>
-                <span className="pb-1 text-sm font-semibold text-ink-400">
-                  {cycleObj.period}
+                <span className="text-3xl font-extrabold text-ink sm:text-4xl">
+                  {formatINR(price)}
                 </span>
-                {cycleObj.discount ? (
-                  <Badge tone="green" className="mb-1">
-                    {cycleObj.discount}
-                  </Badge>
+                {plan.perPerson ? (
+                  <span className="pb-1 text-sm font-semibold text-ink-400">/person</span>
                 ) : null}
+                <span className="pb-1 text-sm text-ink-300 line-through">
+                  {formatINR(plan.original)}
+                </span>
+                <Badge tone="green" className="mb-1">
+                  Save {formatINR(plan.original - price)}
+                </Badge>
               </div>
-              <p className="mt-1 text-xs text-ink-400">{cycleObj.note}</p>
-
-              <div
-                role="group"
-                aria-label="Billing cycle"
-                className="mt-4 flex flex-wrap gap-2"
-              >
-                {BILLING_CYCLES.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => setActiveCycle(c.id)}
-                    aria-pressed={c.id === activeCycle}
-                    className={`focus-ring rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                      c.id === activeCycle
-                        ? "bg-brand-600 text-white"
-                        : "bg-white text-ink-500 ring-1 ring-inset ring-ink-300/30 hover:text-ink"
-                    }`}
-                  >
-                    {c.label}
-                  </button>
-                ))}
-              </div>
+              <p className="mt-1 text-xs text-ink-400">
+                {plan.duration} of {plan.perPerson ? "Tandem sessions (group of 2)" : "1-on-1 sessions"}
+              </p>
             </div>
-
-            <ul className="mt-6 space-y-3">
-              {included.map((feature) => (
-                <li
-                  key={feature.label}
-                  className="flex gap-3 text-sm leading-relaxed text-ink-700"
-                >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-                  <span>{feature.label}</span>
-                </li>
-              ))}
-            </ul>
-
-            {excluded.length > 0 ? (
-              <div className="mt-5 overflow-hidden rounded-2xl border border-ink-300/20">
-                <button
-                  type="button"
-                  onClick={() => setShowExcluded((v) => !v)}
-                  aria-expanded={showExcluded}
-                  className="focus-ring flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-surface-muted"
-                >
-                  <span className="text-sm font-semibold text-ink-500">
-                    Not included ({excluded.length})
-                  </span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-ink-400 transition-transform duration-200 ${
-                      showExcluded ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-                <AnimatePresence initial={false}>
-                  {showExcluded ? (
-                    <motion.div
-                      key="excluded"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <ul className="space-y-2.5 border-t border-ink-300/20 px-4 py-3">
-                        {excluded.map((feature) => (
-                          <li
-                            key={feature.label}
-                            className="flex gap-3 text-sm leading-relaxed text-ink-400"
-                          >
-                            <X className="mt-0.5 h-4 w-4 shrink-0 text-ink-300" />
-                            <span>{feature.label}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
-              </div>
-            ) : null}
 
             <dl className="mt-6 space-y-2 rounded-2xl bg-surface-sunken p-5 text-sm">
               <div className="flex items-center justify-between">

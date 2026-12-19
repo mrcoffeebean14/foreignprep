@@ -1,32 +1,20 @@
 /**
- * Central mock dataset for the ForeignPrep marketing site.
+ * Central mock dataset for the Isnora IELTS marketing site.
  * Every section imports from here so copy + numbers stay consistent.
  */
 
-export type ExamId =
-  | "ielts"
-  | "toefl"
-  | "pte"
-  | "duolingo"
-  | "gre"
-  | "gmat"
-  | "sat";
+export type ExamId = "ielts" | "toefl" | "pte";
 
-export type ProgramCategory =
-  | "english"
-  | "graduate"
-  | "undergraduate"
-  | "counseling";
+export type ProgramCategory = "english" | "counseling";
 
 export const BRAND = {
-  name: "ForeignPrep",
-  tagline: "Your gateway to studying abroad",
-  phone: "+91 82849 17080",
-  tollFree: "1800 419 2200",
+  name: "Isnora IELTS",
+  tagline: "Open Your Global Opportunities",
+  phone: "+91 84488 41704",
   email: "hello@foreignprep.com",
   address:
     "4th Floor, Levels Building, 18th Cross Road, Sector 3, HSR Layout, Bengaluru, Karnataka 560102",
-  whatsapp: "+91 82849 17080",
+  whatsapp: "+91 84488 41704",
   rating: 4.9,
   reviewCount: 1060,
 };
@@ -87,35 +75,6 @@ export const NAV_LINKS: NavLink[] = [
             description: "AI-scored speaking drills",
             meta: "79+ target",
           },
-          {
-            label: "Duolingo English Test",
-            href: "#programs",
-            description: "Adaptive 1-hour format",
-            meta: "135+ target",
-          },
-        ],
-      },
-      {
-        heading: "Admissions tests",
-        items: [
-          {
-            label: "GRE",
-            href: "#programs",
-            description: "Quant, Verbal & AWA",
-            meta: "325+ target",
-          },
-          {
-            label: "GMAT Focus",
-            href: "#programs",
-            description: "Data Insights included",
-            meta: "685+ target",
-          },
-          {
-            label: "SAT",
-            href: "#programs",
-            description: "Digital adaptive format",
-            meta: "1500+ target",
-          },
         ],
       },
     ],
@@ -126,68 +85,11 @@ export const NAV_LINKS: NavLink[] = [
     },
   },
   {
-    label: "Study Abroad",
-    href: "#calculator",
-    columns: [
-      {
-        heading: "Top destinations",
-        items: [
-          {
-            label: "United States",
-            href: "#calculator",
-            description: "F-1 route, OPT & STEM extension",
-            meta: "Fall & Spring",
-          },
-          {
-            label: "United Kingdom",
-            href: "#calculator",
-            description: "1-year masters, 2-year PSW",
-            meta: "Sep & Jan",
-          },
-          {
-            label: "Canada",
-            href: "#calculator",
-            description: "SDS stream, PGWP pathway",
-            meta: "3 intakes",
-          },
-        ],
-      },
-      {
-        heading: "Also popular",
-        items: [
-          {
-            label: "Australia",
-            href: "#calculator",
-            description: "Group of Eight admissions",
-            meta: "Feb & Jul",
-          },
-          {
-            label: "Germany",
-            href: "#calculator",
-            description: "Low-tuition public universities",
-            meta: "Winter & Summer",
-          },
-          {
-            label: "Ireland",
-            href: "#calculator",
-            description: "Tech & pharma corridors",
-            meta: "Sep intake",
-          },
-        ],
-      },
-    ],
-    promo: {
-      title: "Shortlist in 10 minutes",
-      body: "Tell us your score and intake — we map ambitious, target and safe universities for you.",
-      cta: "Open the calculator",
-    },
-  },
-  {
     label: "Services",
     href: "#platform",
     columns: [
       {
-        heading: "On the platform",
+        heading: "What we offer",
         items: [
           {
             label: "AI practice tests",
@@ -196,39 +98,16 @@ export const NAV_LINKS: NavLink[] = [
             meta: "120+ tests",
           },
           {
-            label: "AI writing & speaking review",
-            href: "#platform",
-            description: "Criterion-wise band breakdown",
-            meta: "Under 60s",
-          },
-          {
-            label: "1-on-1 mentorship",
-            href: "#pricing",
-            description: "Weekly sessions with a band 8+ trainer",
-            meta: "Elite plan",
-          },
-        ],
-      },
-      {
-        heading: "Admissions desk",
-        items: [
-          {
-            label: "University shortlisting",
-            href: "#platform",
-            description: "Profile-matched ambitious to safe list",
-            meta: "12 universities",
-          },
-          {
             label: "SOP & LOR review",
             href: "#platform",
             description: "Two editing rounds per document",
             meta: "48h turnaround",
           },
           {
-            label: "Visa guidance",
-            href: "#platform",
-            description: "Documentation plus mock interviews",
-            meta: "Till approval",
+            label: "1-on-1 mentorship",
+            href: "#pricing",
+            description: "Sessions with a band 8+ trainer",
+            meta: "From ₹4,900",
           },
         ],
       },
@@ -454,237 +333,6 @@ export const PROGRAMS: Program[] = [
     ],
   },
   {
-    id: "duolingo-fast",
-    exam: "Duolingo",
-    category: "english",
-    badge: "Budget pick",
-    tone: "green",
-    title: "Duolingo English Test Fast Track",
-    summary:
-      "Adaptive-format drilling for the one-hour test, including the interactive writing and video interview sections.",
-    targetScore: "130 – 150",
-    duration: "3 weeks",
-    mockTests: 9,
-    liveHours: 18,
-    priceFrom: 9999,
-    seatsLeft: 14,
-    deliverables: [
-      "Adaptive question bank mirroring the live test",
-      "Video interview and writing sample coaching",
-      "Vocabulary recall and elicited-imitation drills",
-      "Subscore interpretation guide",
-    ],
-    curriculum: [
-      {
-        week: "Week 1",
-        title: "Adaptive format basics",
-        points: [
-          "How the adaptive engine selects difficulty",
-          "Read-and-complete and read-and-select drills",
-          "Baseline practice test",
-        ],
-      },
-      {
-        week: "Week 2",
-        title: "Production tasks",
-        points: [
-          "Speak-about-the-photo structure",
-          "Write-about-the-photo timing",
-          "Elicited imitation and listen-and-type",
-        ],
-      },
-      {
-        week: "Week 3",
-        title: "Interview and simulation",
-        points: [
-          "Video interview delivery and body language",
-          "Three full simulations under time",
-          "Score-send strategy for universities",
-        ],
-      },
-    ],
-  },
-  {
-    id: "gre-quant-focus",
-    exam: "GRE",
-    category: "graduate",
-    badge: "325+ track",
-    tone: "amber",
-    title: "GRE 325+ Masterclass",
-    summary:
-      "Concept-first quant and vocabulary-in-context verbal, with adaptive section practice modelled on the shorter GRE.",
-    targetScore: "322 – 332",
-    duration: "10 weeks",
-    mockTests: 10,
-    liveHours: 72,
-    priceFrom: 24999,
-    seatsLeft: 9,
-    deliverables: [
-      "Quant concept library with 2,400 practice problems",
-      "High-frequency word list with spaced repetition",
-      "AWA essays reviewed by a trainer",
-      "Section-adaptive mocks with percentile tracking",
-    ],
-    curriculum: [
-      {
-        week: "Week 1–3",
-        title: "Quant foundations",
-        points: [
-          "Arithmetic, number properties and ratios",
-          "Algebra, functions and coordinate geometry",
-          "Quantitative comparison technique",
-        ],
-      },
-      {
-        week: "Week 4–6",
-        title: "Verbal reasoning",
-        points: [
-          "Text completion and sentence equivalence logic",
-          "Reading comprehension argument mapping",
-          "Vocabulary in context, 60 words a week",
-        ],
-      },
-      {
-        week: "Week 7–8",
-        title: "Advanced problem solving",
-        points: [
-          "Data interpretation sets under time",
-          "Probability, permutations and statistics",
-          "Error-log driven re-practice",
-        ],
-      },
-      {
-        week: "Week 9–10",
-        title: "Adaptive simulation",
-        points: [
-          "Four full adaptive mocks",
-          "Analytical writing scored and revised",
-          "Score-report analysis and retake call",
-        ],
-      },
-    ],
-  },
-  {
-    id: "gmat-focus",
-    exam: "GMAT Focus",
-    category: "graduate",
-    badge: "MBA ready",
-    tone: "blue",
-    title: "GMAT Focus 685+ Program",
-    summary:
-      "Built for the Focus edition: Data Insights gets equal weight alongside Quant and Verbal, with full review flexibility drilled in.",
-    targetScore: "675 – 715",
-    duration: "12 weeks",
-    mockTests: 8,
-    liveHours: 80,
-    priceFrom: 29999,
-    seatsLeft: 6,
-    deliverables: [
-      "Data Insights question bank across all five formats",
-      "Critical reasoning argument frameworks",
-      "Timing strategy with the review-and-edit tool",
-      "Business-school profile positioning session",
-    ],
-    curriculum: [
-      {
-        week: "Week 1–3",
-        title: "Quantitative reasoning",
-        points: [
-          "Problem solving without the geometry overhead",
-          "Word problems, rates and work",
-          "Smart-number and estimation tactics",
-        ],
-      },
-      {
-        week: "Week 4–6",
-        title: "Verbal reasoning",
-        points: [
-          "Critical reasoning assumption and flaw families",
-          "Reading comprehension for dense passages",
-          "Elimination discipline under time",
-        ],
-      },
-      {
-        week: "Week 7–9",
-        title: "Data Insights",
-        points: [
-          "Multi-source reasoning and table analysis",
-          "Graphics interpretation and two-part analysis",
-          "Data sufficiency within the DI section",
-        ],
-      },
-      {
-        week: "Week 10–12",
-        title: "Test readiness",
-        points: [
-          "Four official-format adaptive mocks",
-          "Section-order and bookmarking strategy",
-          "Round 1 vs Round 2 application timing",
-        ],
-      },
-    ],
-  },
-  {
-    id: "sat-digital",
-    exam: "SAT",
-    category: "undergraduate",
-    badge: "Grade 11–12",
-    tone: "violet",
-    title: "Digital SAT 1500+ Program",
-    summary:
-      "Module-adaptive practice for the digital SAT with Desmos-integrated math training and evidence-based reading drills.",
-    targetScore: "1480 – 1560",
-    duration: "14 weeks",
-    mockTests: 10,
-    liveHours: 70,
-    priceFrom: 26999,
-    seatsLeft: 12,
-    deliverables: [
-      "Bluebook-style adaptive practice modules",
-      "Desmos graphing shortcuts for the math section",
-      "Grammar rule book with 500 drills",
-      "Undergraduate profile and activity-list review",
-    ],
-    curriculum: [
-      {
-        week: "Week 1–4",
-        title: "Reading and writing",
-        points: [
-          "Craft and structure question types",
-          "Information and ideas with evidence",
-          "Standard English conventions rule set",
-        ],
-      },
-      {
-        week: "Week 5–8",
-        title: "Math foundations",
-        points: [
-          "Algebra and advanced math in context",
-          "Problem solving and data analysis",
-          "Desmos-assisted solving methods",
-        ],
-      },
-      {
-        week: "Week 9–11",
-        title: "Adaptive module practice",
-        points: [
-          "Module 1 to module 2 difficulty routing",
-          "Timed section sets twice a week",
-          "Error-log clinics",
-        ],
-      },
-      {
-        week: "Week 12–14",
-        title: "Final simulations",
-        points: [
-          "Four full digital mocks",
-          "Score-choice and superscore planning",
-          "Early action and regular decision calendar",
-        ],
-      },
-    ],
-  },
-  {
     id: "admissions-elite",
     exam: "Admissions",
     category: "counseling",
@@ -755,14 +403,8 @@ export const PROGRAM_CATEGORIES: {
   {
     id: "english",
     label: "English proficiency",
-    blurb: "IELTS, TOEFL, PTE and Duolingo",
+    blurb: "IELTS, TOEFL and PTE",
   },
-  {
-    id: "graduate",
-    label: "Graduate admissions",
-    blurb: "GRE and GMAT Focus edition",
-  },
-  { id: "undergraduate", label: "Undergraduate", blurb: "Digital SAT prep" },
   {
     id: "counseling",
     label: "Study abroad counseling",
@@ -811,26 +453,15 @@ export const EXAM_SCALES: ExamScale[] = [
     format: (v) => `${Math.round(v)} / 120`,
   },
   {
-    id: "gre",
-    label: "GRE",
-    min: 260,
-    max: 340,
+    id: "pte",
+    label: "PTE Academic",
+    min: 10,
+    max: 90,
     step: 1,
-    defaultCurrent: 302,
-    defaultTarget: 325,
-    weeklyGain: 2.4,
-    format: (v) => `${Math.round(v)} / 340`,
-  },
-  {
-    id: "gmat",
-    label: "GMAT Focus",
-    min: 205,
-    max: 805,
-    step: 5,
-    defaultCurrent: 575,
-    defaultTarget: 685,
-    weeklyGain: 12,
-    format: (v) => `${Math.round(v)} / 805`,
+    defaultCurrent: 58,
+    defaultTarget: 79,
+    weeklyGain: 4,
+    format: (v) => `${Math.round(v)} / 90`,
   },
 ];
 
@@ -1180,7 +811,7 @@ export const BENEFITS = [
   },
   {
     title: "Certified trainers",
-    body: "Every trainer holds a band 8+ or 330+ score and at least five years of classroom time.",
+    body: "Every trainer holds a band 8+ IELTS score and at least five years of classroom time.",
     icon: "badge",
   },
   {
@@ -1204,98 +835,31 @@ export const BENEFITS = [
 /* Pricing                                                             */
 /* ------------------------------------------------------------------ */
 
-export type BillingCycle = "monthly" | "quarterly" | "complete";
+export type PlanTrack = "solo" | "tandem";
 
-export const BILLING_CYCLES: {
-  id: BillingCycle;
-  label: string;
-  note: string;
-  discount?: string;
-  multiplier: number;
-  period: string;
-}[] = [
-  { id: "monthly", label: "Monthly", note: "Cancel anytime", multiplier: 1, period: "/month" },
-  {
-    id: "quarterly",
-    label: "Quarterly",
-    note: "Billed every 3 months",
-    discount: "Save 15%",
-    multiplier: 2.55,
-    period: "/quarter",
-  },
-  {
-    id: "complete",
-    label: "Complete prep",
-    note: "One fee till your test date",
-    discount: "Save 30%",
-    multiplier: 4.2,
-    period: "one-time",
-  },
+export const PRICING_TRACKS: { id: PlanTrack; label: string; note: string }[] = [
+  { id: "solo", label: "1-on-1 sessions", note: "One trainer, one student" },
+  { id: "tandem", label: "Tandem · group of 2", note: "Study with a friend. Priced per person" },
 ];
 
 export type Plan = {
   id: string;
+  track: PlanTrack;
   name: string;
-  tagline: string;
-  basePrice: number;
+  duration: string;
+  original: number;
+  price: number;
+  perPerson: boolean;
   popular?: boolean;
-  bestFor: string;
-  features: { label: string; included: boolean }[];
 };
 
 export const PLANS: Plan[] = [
-  {
-    id: "self-paced",
-    name: "Self-Paced AI Prep",
-    tagline: "Everything you need to practise properly, on your own clock.",
-    basePrice: 2499,
-    bestFor: "Disciplined self-studiers",
-    features: [
-      { label: "Full question bank and section drills", included: true },
-      { label: "12 adaptive full-length mock tests", included: true },
-      { label: "AI writing and speaking evaluation (20/month)", included: true },
-      { label: "Recorded masterclass library", included: true },
-      { label: "Live classes with a trainer", included: false },
-      { label: "1-on-1 mentorship sessions", included: false },
-      { label: "University shortlisting and SOP review", included: false },
-      { label: "Visa documentation support", included: false },
-    ],
-  },
-  {
-    id: "pro-live",
-    name: "Pro Live Classes + AI",
-    tagline: "Daily live coaching with unlimited AI feedback between sessions.",
-    basePrice: 5999,
-    popular: true,
-    bestFor: "Most test takers",
-    features: [
-      { label: "Full question bank and section drills", included: true },
-      { label: "Unlimited adaptive full-length mocks", included: true },
-      { label: "Unlimited AI writing and speaking evaluation", included: true },
-      { label: "Daily live classes, all four modules", included: true },
-      { label: "Weekly doubt rooms and peer speaking pods", included: true },
-      { label: "Two trainer-reviewed speaking mocks", included: true },
-      { label: "University shortlisting and SOP review", included: false },
-      { label: "Visa documentation support", included: false },
-    ],
-  },
-  {
-    id: "elite",
-    name: "Elite 1-on-1 & Admissions",
-    tagline: "A dedicated mentor for the test and a counsellor through the admit.",
-    basePrice: 11999,
-    bestFor: "Admits at ranked universities",
-    features: [
-      { label: "Everything in Pro Live Classes", included: true },
-      { label: "Weekly 1-on-1 mentorship with a band 8+ trainer", included: true },
-      { label: "Priority human review on every submission", included: true },
-      { label: "12-university shortlist across three tiers", included: true },
-      { label: "SOP, LOR and resume editing, two rounds each", included: true },
-      { label: "Scholarship and assistantship mapping", included: true },
-      { label: "Visa documentation and three mock interviews", included: true },
-      { label: "Pre-departure and accommodation briefing", included: true },
-    ],
-  },
+  { id: "solo-2w", track: "solo", name: "1-on-1 · 2 weeks", duration: "2 weeks", original: 6000, price: 4900, perPerson: false },
+  { id: "solo-1m", track: "solo", name: "1-on-1 · 1 month", duration: "1 month", original: 16000, price: 14900, perPerson: false, popular: true },
+  { id: "solo-3m", track: "solo", name: "1-on-1 · 3 months", duration: "3 months", original: 45000, price: 40900, perPerson: false },
+  { id: "tandem-2w", track: "tandem", name: "Tandem · 2 weeks", duration: "2 weeks", original: 5000, price: 3900, perPerson: true },
+  { id: "tandem-1m", track: "tandem", name: "Tandem · 1 month", duration: "1 month", original: 10000, price: 8500, perPerson: true, popular: true },
+  { id: "tandem-3m", track: "tandem", name: "Tandem · 3 months", duration: "3 months", original: 30000, price: 25000, perPerson: true },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1307,7 +871,7 @@ export type Story = {
   name: string;
   city: string;
   exam: string;
-  category: "english" | "graduate" | "undergraduate" | "counseling";
+  category: "english" | "counseling";
   before: string;
   after: string;
   admit: string;
@@ -1349,21 +913,6 @@ export const STORIES: Story[] = [
     accent: "blue",
   },
   {
-    id: "s3",
-    name: "Rudrakshi Pillai",
-    city: "Pune",
-    exam: "GRE",
-    category: "graduate",
-    before: "305",
-    after: "328",
-    admit: "Georgia Institute of Technology",
-    program: "MS Computer Science",
-    quote:
-      "My error log became the whole syllabus. By week six I was re-practising only the question types I actually failed, which felt ruthless and worked.",
-    weeks: 10,
-    accent: "green",
-  },
-  {
     id: "s4",
     name: "Vanshika Rao",
     city: "Bengaluru",
@@ -1379,21 +928,6 @@ export const STORIES: Story[] = [
     accent: "amber",
   },
   {
-    id: "s5",
-    name: "Ritwik Sharma",
-    city: "Jaipur",
-    exam: "GMAT Focus",
-    category: "graduate",
-    before: "595",
-    after: "705",
-    admit: "ESADE Business School",
-    program: "MBA 2026",
-    quote:
-      "Data Insights was the section everyone ignored. Three weeks of structured DI practice moved my total more than any amount of quant revision.",
-    weeks: 12,
-    accent: "violet",
-  },
-  {
     id: "s6",
     name: "Ananya Deshpande",
     city: "Nagpur",
@@ -1407,21 +941,6 @@ export const STORIES: Story[] = [
       "The note-taking shorthand carried me through the integrated tasks. I walked out of the test knowing I had not missed a single lecture detail.",
     weeks: 6,
     accent: "blue",
-  },
-  {
-    id: "s7",
-    name: "Dhruv Patel",
-    city: "Ahmedabad",
-    exam: "SAT",
-    category: "undergraduate",
-    before: "1270",
-    after: "1520",
-    admit: "Purdue University",
-    program: "BS Industrial Engineering",
-    quote:
-      "Module-adaptive practice taught me to protect module one. Once I stopped rushing the first half, the second half got easier every time.",
-    weeks: 14,
-    accent: "brand",
   },
   {
     id: "s8",
@@ -1458,8 +977,6 @@ export const STORIES: Story[] = [
 export const STORY_FILTERS = [
   { id: "all", label: "All results" },
   { id: "english", label: "English proficiency" },
-  { id: "graduate", label: "Graduate admissions" },
-  { id: "undergraduate", label: "Undergraduate" },
   { id: "counseling", label: "Admissions counseling" },
 ];
 
@@ -1479,8 +996,8 @@ export const FAQ_CATEGORIES: { id: FaqCategory; label: string }[] = [
 export const FAQS: { category: FaqCategory; q: string; a: string }[] = [
   {
     category: "general",
-    q: "What exactly is ForeignPrep?",
-    a: "An online preparation platform for the tests that gate studying abroad — IELTS, TOEFL, PTE, Duolingo, GRE, GMAT and SAT — combined with an admissions desk that takes you from university shortlisting through to the visa interview.",
+    q: "What exactly is Isnora IELTS?",
+    a: "An online preparation platform for the tests that gate studying abroad — IELTS, TOEFL and PTE Academic — combined with an admissions desk that takes you from university shortlisting through to the visa interview.",
   },
   {
     category: "general",
@@ -1500,32 +1017,32 @@ export const FAQS: { category: FaqCategory; q: string; a: string }[] = [
   {
     category: "testprep",
     q: "How many mock tests do I get?",
-    a: "Between 8 and 16 full-length adaptive mocks depending on the program, plus unlimited section-level practice. Pro and Elite plans remove the mock limit entirely.",
+    a: "Between 8 and 16 full-length adaptive mocks depending on the program, plus unlimited section-level practice. Longer plans include more full-length mocks.",
   },
   {
     category: "testprep",
     q: "How accurate is the AI evaluation?",
-    a: "Writing and speaking submissions are scored against the official band descriptors and land within half a band of our trainers' scores on roughly nine out of ten submissions. Elite plans add a human review on top.",
+    a: "Writing and speaking submissions are scored against the official band descriptors and land within half a band of our trainers' scores on roughly nine out of ten submissions. Your trainer reviews them on top in every plan.",
   },
   {
     category: "testprep",
     q: "How long does it usually take to hit my target?",
-    a: "A one-band IELTS gain typically takes six to eight weeks of consistent work; a 20-point GRE gain takes ten to twelve. The calculator on this page gives you a timeline based on your own current and target scores.",
+    a: "A one-band IELTS gain typically takes six to eight weeks of consistent work; a 10-point PTE gain usually takes three to four. The calculator on this page gives you a timeline based on your own current and target scores.",
   },
   {
     category: "testprep",
     q: "What if I do not reach my target score?",
-    a: "Pro and Elite students who attend at least 80% of classes and complete the assigned mocks get a free repeat batch for the next cycle.",
+    a: "Students on a 1-month or 3-month plan who attend at least 80% of classes and complete the assigned mocks get a free repeat batch for the next cycle.",
   },
   {
     category: "pricing",
     q: "What does the fee actually cover?",
-    a: "Classes, the full question bank, every mock test, AI evaluations and recordings. There are no per-test or per-evaluation charges added later.",
+    a: "Your 1-on-1 or Tandem sessions, AI practice tests, AI evaluations and recordings for the length of your plan. There are no per-test or per-evaluation charges added later.",
   },
   {
     category: "pricing",
     q: "Can I pay in instalments?",
-    a: "Yes. Quarterly and complete-prep packages can be split into three interest-free instalments, and no-cost EMI is available on most credit cards.",
+    a: "Yes. The 3-month plans can be split into three interest-free instalments, and no-cost EMI is available on most credit cards.",
   },
   {
     category: "pricing",
@@ -1535,7 +1052,7 @@ export const FAQS: { category: FaqCategory; q: string; a: string }[] = [
   {
     category: "pricing",
     q: "Are there scholarships or discounts?",
-    a: "We run need-based fee waivers of up to 40% each intake, and students who enrol as a pair get 15% off both plans.",
+    a: "Every plan is already discounted from its list price. Enrol with a friend on a Tandem plan and the 3-month course drops to ₹25,000 per person.",
   },
   {
     category: "abroad",
@@ -1545,7 +1062,7 @@ export const FAQS: { category: FaqCategory; q: string; a: string }[] = [
   {
     category: "abroad",
     q: "Do you help with the student visa?",
-    a: "Yes, on the Elite plan and the standalone Admissions Desk. That covers financial documentation, the application file and three recorded mock interviews.",
+    a: "Yes, through the Admissions Desk program. That covers financial documentation, the application file and three recorded mock interviews.",
   },
   {
     category: "abroad",
@@ -1578,9 +1095,38 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: "q1",
     section: "Reading · True / False / Not Given",
     passage:
-      "The city council approved the cycle-lane expansion in March, three months after the transport committee recommended it. Funding for the first phase came entirely from the municipal budget, though officials have said later phases may require central grants.",
-    prompt:
-      "Statement: The cycle-lane expansion was funded partly by central grants.",
+      "This new welfare service is open to all students at London’s bona-fide academic institutions. It aims to provide welfare support to help students overcome any personal or practical difficulties they may be experiencing whilst studying in Britain.",
+    prompt: "Statement: The services of the Students Adviser are free to all club members.",
+    options: [
+      { id: "a", text: "True" },
+      { id: "b", text: "False" },
+      { id: "c", text: "Not Given" },
+    ],
+    answerId: "c",
+    explanation:
+      "The passage says the service is open to all students, but it never mentions cost or club members. Nothing confirms or contradicts the statement, so it is Not Given.",
+  },
+  {
+    id: "q2",
+    section: "Reading · True / False / Not Given",
+    passage:
+      "One of the key features of the Advice Service is that the Adviser can be seen during the evenings until about 8 pm, Monday to Thursday.",
+    prompt: "Statement: You must make an appointment to see the Students Adviser.",
+    options: [
+      { id: "a", text: "True" },
+      { id: "b", text: "False" },
+      { id: "c", text: "Not Given" },
+    ],
+    answerId: "c",
+    explanation:
+      "The passage only gives the hours when the Adviser can be seen. It says nothing about whether an appointment is needed, so the answer is Not Given.",
+  },
+  {
+    id: "q3",
+    section: "Reading · True / False / Not Given",
+    passage:
+      "The House will be offering reduced accommodation rates for students wishing to spend a few days in London over Christmas.",
+    prompt: "Statement: There will be a surcharge for accommodation over the Christmas period.",
     options: [
       { id: "a", text: "True" },
       { id: "b", text: "False" },
@@ -1588,49 +1134,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     answerId: "b",
     explanation:
-      "The passage states the first phase came entirely from the municipal budget. Later phases 'may require' grants, which is a possibility, not funding already received — so the statement contradicts the text.",
-  },
-  {
-    id: "q2",
-    section: "Writing · Lexical Resource",
-    prompt:
-      "Which option replaces the underlined phrase with the most precise academic alternative? 'The study shows a big rise in applications from rural districts.'",
-    options: [
-      { id: "a", text: "a huge jump in" },
-      { id: "b", text: "a marked increase in" },
-      { id: "c", text: "a lot more" },
-      { id: "d", text: "a big-time growth of" },
-    ],
-    answerId: "b",
-    explanation:
-      "'A marked increase in' is the register expected in academic writing. The other options are informal or imprecise, which caps your Lexical Resource band.",
-  },
-  {
-    id: "q3",
-    section: "Grammar · Range & Accuracy",
-    prompt:
-      "Choose the grammatically correct sentence.",
-    options: [
-      {
-        id: "a",
-        text: "Had the committee reviewed the data earlier, the delay could have been avoided.",
-      },
-      {
-        id: "b",
-        text: "If the committee would have reviewed the data earlier, the delay could be avoided.",
-      },
-      {
-        id: "c",
-        text: "The committee reviewing the data earlier, the delay avoided.",
-      },
-      {
-        id: "d",
-        text: "Unless the committee reviewed the data earlier, the delay could have avoided.",
-      },
-    ],
-    answerId: "a",
-    explanation:
-      "Option A is a correct inverted third conditional. It signals grammatical range, which is exactly what band 7+ descriptors reward.",
+      "A surcharge means paying extra, but the passage says rates will be reduced over Christmas. The statement contradicts the text, so it is False.",
   },
 ];
 
@@ -1642,7 +1146,7 @@ export const COUNSELING_GOALS = [
   {
     id: "test",
     title: "Crack a test",
-    body: "I need a target score on IELTS, TOEFL, PTE, GRE, GMAT or SAT.",
+    body: "I need a target score on IELTS, TOEFL or PTE Academic.",
   },
   {
     id: "admissions",
@@ -1677,22 +1181,11 @@ export const TIME_SLOTS = [
 export const FOOTER_COLUMNS: { heading: string; links: string[] }[] = [
   {
     heading: "Test prep",
-    links: ["IELTS", "TOEFL iBT", "PTE Academic", "Duolingo", "GRE", "GMAT Focus", "Digital SAT"],
-  },
-  {
-    heading: "Destinations",
-    links: ["United States", "United Kingdom", "Canada", "Australia", "Germany", "Ireland"],
+    links: ["IELTS", "TOEFL iBT", "PTE Academic"],
   },
   {
     heading: "Services",
-    links: [
-      "AI practice tests",
-      "1-on-1 mentorship",
-      "University shortlisting",
-      "SOP & LOR review",
-      "Visa guidance",
-      "Scholarship mapping",
-    ],
+    links: ["AI practice tests", "SOP & LOR review", "1-on-1 mentorship"],
   },
   {
     heading: "Company",
@@ -1711,10 +1204,6 @@ export const EXAM_OPTIONS = [
   "IELTS",
   "TOEFL iBT",
   "PTE Academic",
-  "Duolingo",
-  "GRE",
-  "GMAT Focus",
-  "Digital SAT",
   "Admissions counseling",
 ];
 

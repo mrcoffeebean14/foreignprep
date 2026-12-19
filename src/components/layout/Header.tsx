@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import {
   ChevronDown,
-  GraduationCap,
   Mail,
   Menu,
   Phone,
@@ -17,6 +17,7 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useApp } from "@/components/providers/AppProvider";
 import { BRAND, NAV_LINKS, type NavLink } from "@/data/mockData";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/isnora-logo.png";
 
 function telHref(value: string) {
   return `tel:${value.replace(/[^+\d]/g, "")}`;
@@ -24,14 +25,12 @@ function telHref(value: string) {
 
 function Wordmark() {
   return (
-    <span className="inline-flex items-center gap-2">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white">
-        <GraduationCap className="h-5 w-5" aria-hidden="true" />
-      </span>
-      <span className="font-display text-xl font-extrabold tracking-[-0.02em] text-ink">
-        Foreign<span className="text-brand-600">Prep</span>
-      </span>
-    </span>
+    <Image
+      src={logo}
+      alt={BRAND.name}
+      priority
+      className="h-11 w-auto md:h-14"
+    />
   );
 }
 
@@ -75,13 +74,7 @@ export function Header() {
       openQuiz();
       return;
     }
-    if (label === "Services") {
-      openCounseling();
-      return;
-    }
-    document
-      .querySelector("#calculator")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    openCounseling();
   };
 
   return (
@@ -99,12 +92,6 @@ export function Header() {
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               {BRAND.phone}
-            </a>
-            <a
-              href={telHref(BRAND.tollFree)}
-              className="focus-ring hidden rounded-full px-1 text-white/90 hover:underline md:inline"
-            >
-              Toll free {BRAND.tollFree}
             </a>
           </span>
         </div>
@@ -178,7 +165,12 @@ export function Header() {
                           className="absolute left-1/2 top-full z-50 w-[min(56rem,calc(100vw-3rem))] -translate-x-1/2 pt-3"
                         >
                           <div className="grid grid-cols-3 gap-6 rounded-3xl border border-ink-300/20 bg-white p-6 shadow-card">
-                            <div className="col-span-2 grid grid-cols-2 gap-6">
+                            <div
+                              className={cn(
+                                "col-span-2 grid gap-6",
+                                link.columns.length > 1 && "grid-cols-2",
+                              )}
+                            >
                               {link.columns.map((column) => (
                                 <div key={column.heading}>
                                   <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-ink-400">
