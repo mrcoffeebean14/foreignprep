@@ -30,7 +30,7 @@ const STEP_LABELS = ["Goal", "Target", "Slot", "Done"];
 const PICK = "Select an option";
 
 const EXAM_CHOICES = [PICK, ...EXAM_OPTIONS];
-const COUNTRY_CHOICES = [PICK, ...DESTINATIONS.map((d) => d.country)];
+const COUNTRY_CHOICES = [PICK, ...DESTINATIONS.map((d) => d.country), "Others"];
 const INTAKE_CHOICES = [PICK, ...INTAKES.map((i) => i.label)];
 const SLOT_DAYS = Array.from(new Set(TIME_SLOTS.map((s) => s.day)));
 

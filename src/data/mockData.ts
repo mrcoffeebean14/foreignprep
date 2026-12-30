@@ -97,10 +97,10 @@ export const NAV_LINKS: NavLink[] = [
             meta: "48h turnaround",
           },
           {
-            label: "Business communication",
-            href: "#callback",
-            description: "Professional speaking and writing for the workplace",
-            meta: "Workplace English",
+            label: "1-on-1 mentorship",
+            href: "#pricing",
+            description: "Sessions with a band 8+ trainer",
+            meta: "From ₹5,900",
           },
         ],
       },
@@ -628,13 +628,12 @@ export const PLANS: Plan[] = [
 /* FAQ                                                                 */
 /* ------------------------------------------------------------------ */
 
-export type FaqCategory = "general" | "testprep" | "pricing" | "abroad";
+export type FaqCategory = "general" | "testprep" | "pricing";
 
 export const FAQ_CATEGORIES: { id: FaqCategory; label: string }[] = [
   { id: "general", label: "General" },
   { id: "testprep", label: "Test prep" },
   { id: "pricing", label: "Pricing" },
-  { id: "abroad", label: "Study abroad" },
 ];
 
 export const FAQS: { category: FaqCategory; q: string; a: string }[] = [
@@ -692,26 +691,6 @@ export const FAQS: { category: FaqCategory; q: string; a: string }[] = [
     category: "pricing",
     q: "Are there scholarships or discounts?",
     a: "Every plan is already discounted from its list price. Enrol with a friend on a Tandem plan and the 3-month course drops to ₹25,000 per person.",
-  },
-  {
-    category: "abroad",
-    q: "Which countries do you place students in?",
-    a: "The United States, United Kingdom, Canada, Australia, Germany and Ireland.",
-  },
-  {
-    category: "abroad",
-    q: "Do you help with the student visa?",
-    a: "Yes, through the Admissions Desk program. That covers financial documentation, the application file and three recorded mock interviews.",
-  },
-  {
-    category: "abroad",
-    q: "When should I start preparing for a Fall intake?",
-    a: "Around twelve to fourteen months ahead. Test scores should be final by August of the preceding year so applications go out in the first round, when seats and scholarships are both less contested.",
-  },
-  {
-    category: "abroad",
-    q: "Can you help if I have academic backlogs or a study gap?",
-    a: "Yes. Both are common and manageable with the right university list and a clear explanation in your SOP. The profile evaluation addresses this directly in week one.",
   },
 ];
 
@@ -788,14 +767,9 @@ export const COUNSELING_GOALS = [
     body: "I need to clear IELTS, DHA or Prometric.",
   },
   {
-    id: "admissions",
-    title: "Get into a university",
-    body: "I want a shortlist, applications and documents handled end to end.",
-  },
-  {
-    id: "both",
-    title: "Both, start to finish",
-    body: "Score first, then applications and the visa with the same team.",
+    id: "business",
+    title: "Business communication",
+    body: "I want to speak and write with confidence at work.",
   },
   {
     id: "unsure",
@@ -824,7 +798,7 @@ export const FOOTER_COLUMNS: { heading: string; links: string[] }[] = [
   },
   {
     heading: "Services",
-    links: ["AI practice tests", "SOP & LOR review", "Business communication"],
+    links: ["AI practice tests", "SOP & LOR review", "1-on-1 mentorship"],
   },
   {
     heading: "Company",

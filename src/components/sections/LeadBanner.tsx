@@ -12,7 +12,7 @@ import { useApp } from "@/components/providers/AppProvider";
 import { BRAND, DESTINATIONS, EXAM_OPTIONS } from "@/data/mockData";
 import { isEmail, isPhone } from "@/lib/utils";
 
-const COUNTRY_OPTIONS = DESTINATIONS.map((d) => d.country);
+const COUNTRY_OPTIONS = [...DESTINATIONS.map((d) => d.country), "Others"];
 
 const PROMISES = [
   "A line-by-line review of your academics, budget and timeline",
