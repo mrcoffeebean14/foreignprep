@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Loader2, Shield } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Modal, ModalHeader } from "@/components/ui/Modal";
@@ -114,10 +114,6 @@ export function PlanModal({
             >
               {submitting ? "Confirming" : "Confirm and continue"}
             </Button>
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-ink-400">
-              <Shield className="h-3.5 w-3.5" />
-              Full refund within 7 days of enrolment, up to two live classes attended.
-            </p>
             <Button variant="ghost" fullWidth className="mt-2" onClick={onClose}>
               Keep comparing
             </Button>

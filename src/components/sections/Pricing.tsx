@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Shield, Users, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Container, SectionHeading } from "@/components/ui/Section";
@@ -11,14 +10,8 @@ import { useApp } from "@/components/providers/AppProvider";
 import { cn, formatINR } from "@/lib/utils";
 import { PLANS, PRICING_TRACKS, type PlanTrack } from "@/data/mockData";
 
-const REASSURANCE = [
-  { icon: Shield, label: "7-day refund" },
-  { icon: Wallet, label: "No-cost EMI available" },
-  { icon: Users, label: "Free batch switch" },
-];
-
 export function Pricing() {
-  const { openPlan, openCounseling } = useApp();
+  const { openPlan } = useApp();
   const [trackId, setTrackId] = useState<PlanTrack>("solo");
   const activeTrack =
     PRICING_TRACKS.find((track) => track.id === trackId) ?? PRICING_TRACKS[0];
@@ -142,32 +135,6 @@ export function Pricing() {
           ))}
         </div>
 
-        <Reveal delay={0.1} className="mt-12">
-          <div className="flex flex-col items-center gap-6 rounded-3xl border border-ink-300/20 bg-surface-muted px-6 py-8 text-center">
-            <ul className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8">
-              {REASSURANCE.map((item) => (
-                <li
-                  key={item.label}
-                  className="flex items-center gap-2 text-sm font-semibold text-ink"
-                >
-                  <item.icon className="h-5 w-5 text-brand-600" aria-hidden="true" />
-                  {item.label}
-                </li>
-              ))}
-            </ul>
-            <p className="text-sm text-ink-500">
-              Not sure which plan fits your timeline?{" "}
-              <button
-                type="button"
-                onClick={openCounseling}
-                className="focus-ring rounded-sm font-semibold text-brand-600 underline decoration-brand-200 decoration-2 underline-offset-4 hover:text-brand-700"
-              >
-                Book a free counselling call
-              </button>{" "}
-              and we will pick it with you.
-            </p>
-          </div>
-        </Reveal>
       </Container>
     </section>
   );

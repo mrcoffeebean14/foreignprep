@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
-  Clock,
   FileText,
   Target,
   Users,
@@ -14,8 +13,12 @@ import {
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
-import type { Program } from "@/data/mockData";
+import { PLANS, type Program } from "@/data/mockData";
 import { formatINR } from "@/lib/utils";
+
+const FROM_PRICE = Math.min(
+  ...PLANS.filter((plan) => plan.track === "solo").map((plan) => plan.price),
+);
 
 export function CurriculumModal({
   open,
@@ -50,10 +53,6 @@ export function CurriculumModal({
               <li className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-inset ring-ink-300/20">
                 <Target className="h-3.5 w-3.5 text-brand-600" />
                 {program.targetScore}
-              </li>
-              <li className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-inset ring-ink-300/20">
-                <Clock className="h-3.5 w-3.5 text-brand-600" />
-                {program.duration}
               </li>
               <li className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-inset ring-ink-300/20">
                 <FileText className="h-3.5 w-3.5 text-brand-600" />
@@ -149,7 +148,7 @@ export function CurriculumModal({
                 <span className="mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink-400">
                   from
                 </span>
-                {formatINR(program.priceFrom)}
+                {formatINR(FROM_PRICE)}
               </p>
               <Badge tone="amber">{program.seatsLeft} seats left</Badge>
             </div>

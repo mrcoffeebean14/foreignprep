@@ -11,13 +11,14 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Isnora IELTS — IELTS, TOEFL & PTE Academic coaching",
+  title: "Isnora IELTS — IELTS, DHA & Prometric coaching",
   description:
-    "1-on-1 mentorship, AI practice tests and SOP & LOR review for IELTS, TOEFL and PTE Academic.",
+    "IELTS, DHA and Prometric exam coaching with AI practice tests, SOP & LOR review and business communication training.",
   keywords: [
     "IELTS coaching",
-    "TOEFL preparation",
-    "PTE Academic coaching",
+    "DHA exam preparation",
+    "Prometric exam coaching",
+    "Business communication",
     "SOP and LOR review",
   ],
 };
