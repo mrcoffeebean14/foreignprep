@@ -37,7 +37,7 @@ export function Faq() {
                 }
               />
               <p className="mt-4 max-w-md text-base leading-relaxed text-ink-500">
-                Straight answers on batches, scores, refunds and admissions — the
+                Straight answers on batches, scores, pricing and admissions — the
                 same ones our counsellors give on the phone, written down so you
                 can read them at 2am.
               </p>

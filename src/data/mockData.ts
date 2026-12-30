@@ -3,8 +3,6 @@
  * Every section imports from here so copy + numbers stay consistent.
  */
 
-export type ProgramCategory = "english" | "healthcare" | "counseling";
-
 export const BRAND = {
   name: "Isnora IELTS",
   tagline: "Open Your Global Opportunities",
@@ -130,16 +128,13 @@ export type CurriculumModule = {
 export type Program = {
   id: string;
   exam: string;
-  category: ProgramCategory;
   badge: string;
   tone: "brand" | "blue" | "green" | "amber" | "violet";
   title: string;
   summary: string;
   targetScore: string;
-  duration: string;
   mockTests: number;
   liveHours: number;
-  priceFrom: number;
   seatsLeft: number;
   deliverables: string[];
   curriculum: CurriculumModule[];
@@ -149,17 +144,14 @@ export const PROGRAMS: Program[] = [
   {
     id: "ielts-intensive",
     exam: "IELTS",
-    category: "english",
     badge: "Most enrolled",
     tone: "brand",
     title: "IELTS Band 8 Intensive",
     summary:
       "Daily live classes across all four modules with criterion-wise feedback on every writing and speaking submission.",
     targetScore: "Band 7.5 – 8.5",
-    duration: "8 weeks",
     mockTests: 16,
     liveHours: 64,
-    priceFrom: 5900,
     seatsLeft: 7,
     deliverables: [
       "Band-wise diagnostic and weekly progress report",
@@ -209,17 +201,14 @@ export const PROGRAMS: Program[] = [
   {
     id: "dha-licensing",
     exam: "DHA",
-    category: "healthcare",
     badge: "Healthcare",
     tone: "blue",
     title: "DHA Licensing Exam Prep",
     summary:
       "Specialty-wise MCQ practice for nurses, pharmacists, doctors and allied health professionals preparing for the Dubai Health Authority licensing exam.",
     targetScore: "First-attempt pass",
-    duration: "6 weeks",
     mockTests: 10,
     liveHours: 36,
-    priceFrom: 5900,
     seatsLeft: 10,
     deliverables: [
       "Specialty-wise MCQ bank with explained answers",
@@ -269,17 +258,14 @@ export const PROGRAMS: Program[] = [
   {
     id: "prometric-gulf",
     exam: "Prometric",
-    category: "healthcare",
     badge: "Gulf licensing",
     tone: "violet",
     title: "Prometric Exam Prep (Gulf)",
     summary:
       "Preparation for the Prometric healthcare licensing exams used across the Gulf: DHA, DOH, MOH, SCFHS, QCHP, OMSB and NHRA.",
     targetScore: "First-attempt pass",
-    duration: "6 weeks",
     mockTests: 10,
     liveHours: 36,
-    priceFrom: 5900,
     seatsLeft: 8,
     deliverables: [
       "Question bank mapped to your country's authority",
@@ -326,90 +312,8 @@ export const PROGRAMS: Program[] = [
       },
     ],
   },
-  {
-    id: "admissions-elite",
-    exam: "Admissions",
-    category: "counseling",
-    badge: "End to end",
-    tone: "green",
-    title: "Study Abroad Admissions Desk",
-    summary:
-      "Profile evaluation through visa approval — shortlisting, documents, applications and interview prep handled with you.",
-    targetScore: "12 applications",
-    duration: "Till admit",
-    mockTests: 4,
-    liveHours: 24,
-    priceFrom: 39999,
-    seatsLeft: 8,
-    deliverables: [
-      "Ambitious, target and safe university shortlist",
-      "SOP, LOR and resume editing with two rounds each",
-      "Scholarship and assistantship mapping",
-      "Visa documentation and mock interviews",
-    ],
-    curriculum: [
-      {
-        week: "Stage 1",
-        title: "Profile evaluation",
-        points: [
-          "Academic record, backlog and gap assessment",
-          "Budget, intake and country fit",
-          "Realistic score targets for your list",
-        ],
-      },
-      {
-        week: "Stage 2",
-        title: "University shortlisting",
-        points: [
-          "12-university list across three risk tiers",
-          "Course curriculum and outcome comparison",
-          "Deadline and fee-waiver tracker",
-        ],
-      },
-      {
-        week: "Stage 3",
-        title: "Documents and applications",
-        points: [
-          "SOP narrative build and two editing rounds",
-          "LOR briefs for recommenders",
-          "Portal submissions reviewed before sending",
-        ],
-      },
-      {
-        week: "Stage 4",
-        title: "Visa and departure",
-        points: [
-          "Financial documentation checklist",
-          "Three mock visa interviews",
-          "Pre-departure and accommodation briefing",
-        ],
-      },
-    ],
-  },
 ];
 
-export const PROGRAM_CATEGORIES: {
-  id: ProgramCategory | "all";
-  label: string;
-  blurb: string;
-}[] = [
-  { id: "all", label: "All programs", blurb: "Everything we run, in one view" },
-  {
-    id: "english",
-    label: "IELTS",
-    blurb: "IELTS Academic & General Training",
-  },
-  {
-    id: "healthcare",
-    label: "Healthcare licensing",
-    blurb: "DHA and Prometric exams",
-  },
-  {
-    id: "counseling",
-    label: "Study abroad counseling",
-    blurb: "Shortlisting to visa approval",
-  },
-];
 
 /* ------------------------------------------------------------------ */
 /* Counseling data                                                     */
@@ -729,7 +633,7 @@ export type FaqCategory = "general" | "testprep" | "pricing" | "abroad";
 export const FAQ_CATEGORIES: { id: FaqCategory; label: string }[] = [
   { id: "general", label: "General" },
   { id: "testprep", label: "Test prep" },
-  { id: "pricing", label: "Pricing & refunds" },
+  { id: "pricing", label: "Pricing" },
   { id: "abroad", label: "Study abroad" },
 ];
 
@@ -783,11 +687,6 @@ export const FAQS: { category: FaqCategory; q: string; a: string }[] = [
     category: "pricing",
     q: "Can I pay in instalments?",
     a: "Yes. The 3-month plans can be split into three interest-free instalments, and no-cost EMI is available on most credit cards.",
-  },
-  {
-    category: "pricing",
-    q: "What is the refund policy?",
-    a: "Full refund within seven days of enrolment if you have attended no more than two live classes. After that we move to a pro-rata credit you can use on any other program for 12 months.",
   },
   {
     category: "pricing",
@@ -936,7 +835,6 @@ export const FOOTER_COLUMNS: { heading: string; links: string[] }[] = [
 export const LEGAL_LINKS = [
   "Privacy policy",
   "Terms of service",
-  "Refund & cancellation",
   "Code of conduct",
 ];
 

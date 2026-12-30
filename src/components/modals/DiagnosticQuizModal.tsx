@@ -226,7 +226,7 @@ export function DiagnosticQuizModal({
                   <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-500">
                     <li className="inline-flex items-center gap-1.5">
                       <Timer className="h-4 w-4 text-brand-600" aria-hidden="true" />
-                      {RECOMMENDED.duration}
+                      {RECOMMENDED.mockTests} mock tests
                     </li>
                     <li className="inline-flex items-center gap-1.5">
                       <Target className="h-4 w-4 text-brand-600" aria-hidden="true" />
