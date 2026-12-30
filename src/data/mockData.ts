@@ -85,12 +85,6 @@ export const NAV_LINKS: NavLink[] = [
         heading: "What we offer",
         items: [
           {
-            label: "AI practice tests",
-            href: "#callback",
-            description: "Adaptive, full-length, exam-timed",
-            meta: "120+ tests",
-          },
-          {
             label: "SOP & LOR review",
             href: "#callback",
             description: "Two editing rounds per document",
@@ -680,7 +674,7 @@ export const FAQS: { category: FaqCategory; q: string; a: string }[] = [
   {
     category: "pricing",
     q: "What does the fee actually cover?",
-    a: "Your 1-on-1 or Tandem sessions, AI practice tests, AI evaluations and recordings for the length of your plan. There are no per-test or per-evaluation charges added later.",
+    a: "Your 1-on-1 or Tandem sessions, AI evaluations and recordings for the length of your plan. There are no per-test or per-evaluation charges added later.",
   },
   {
     category: "pricing",
@@ -798,7 +792,7 @@ export const FOOTER_COLUMNS: { heading: string; links: string[] }[] = [
   },
   {
     heading: "Services",
-    links: ["AI practice tests", "SOP & LOR review", "1-on-1 mentorship"],
+    links: ["SOP & LOR review", "1-on-1 mentorship"],
   },
   {
     heading: "Company",

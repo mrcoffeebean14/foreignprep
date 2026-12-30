@@ -13,7 +13,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Isnora IELTS — IELTS, DHA & Prometric coaching",
   description:
-    "IELTS, DHA and Prometric exam coaching with AI practice tests, SOP & LOR review and business communication training.",
+    "IELTS, DHA and Prometric exam coaching with 1-on-1 mentorship and SOP & LOR review.",
   keywords: [
     "IELTS coaching",
     "DHA exam preparation",

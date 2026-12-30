@@ -60,9 +60,9 @@ export function Footer() {
             </span>
 
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-              We coach students for IELTS, DHA and Prometric: AI practice tests scored
-              within the hour, 1-on-1 mentors who have sat the exams themselves, and
-              SOP &amp; LOR review when you are ready to apply.
+              We coach students for IELTS, DHA and Prometric: 1-on-1 mentors who have
+              sat the exams themselves, and SOP &amp; LOR review when you are ready to
+              apply.
             </p>
 
             <ul className="mt-7 space-y-3.5 text-sm">
