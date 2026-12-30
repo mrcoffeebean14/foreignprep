@@ -3,9 +3,7 @@
  * Every section imports from here so copy + numbers stay consistent.
  */
 
-export type ExamId = "ielts" | "toefl" | "pte";
-
-export type ProgramCategory = "english" | "counseling";
+export type ProgramCategory = "english" | "healthcare" | "counseling";
 
 export const BRAND = {
   name: "Isnora IELTS",
@@ -15,15 +13,12 @@ export const BRAND = {
   address:
     "4th Floor, Levels Building, 18th Cross Road, Sector 3, HSR Layout, Bengaluru, Karnataka 560102",
   whatsapp: "+91 84488 41704",
-  rating: 4.9,
-  reviewCount: 1060,
 };
 
 export const TRUST_STATS = [
-  { value: "15K+", label: "Students trained", detail: "across 240 cohorts" },
-  { value: "97%", label: "Score-target hit rate", detail: "within 2 attempts" },
-  { value: "1.5", label: "Avg. IELTS band gain", detail: "in 6 weeks" },
-  { value: "38", label: "Partner universities", detail: "in 6 countries" },
+  { value: "5K+", label: "Students trained", detail: "across 67 cohorts" },
+  { value: "95%", label: "Score-target hit rate", detail: "within 2 attempts" },
+  { value: "1", label: "Avg. IELTS band gain", detail: "in 6 weeks" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -55,7 +50,7 @@ export const NAV_LINKS: NavLink[] = [
     href: "#programs",
     columns: [
       {
-        heading: "English proficiency",
+        heading: "Exams we coach",
         items: [
           {
             label: "IELTS",
@@ -64,16 +59,16 @@ export const NAV_LINKS: NavLink[] = [
             meta: "Band 8+ track",
           },
           {
-            label: "TOEFL iBT",
+            label: "DHA",
             href: "#programs",
-            description: "Integrated skills coaching",
-            meta: "110+ target",
+            description: "Dubai Health Authority licensing exam",
+            meta: "Healthcare",
           },
           {
-            label: "PTE Academic",
+            label: "Prometric",
             href: "#programs",
-            description: "AI-scored speaking drills",
-            meta: "79+ target",
+            description: "Gulf healthcare licensing exams",
+            meta: "Healthcare",
           },
         ],
       },
@@ -86,28 +81,28 @@ export const NAV_LINKS: NavLink[] = [
   },
   {
     label: "Services",
-    href: "#platform",
+    href: "#callback",
     columns: [
       {
         heading: "What we offer",
         items: [
           {
             label: "AI practice tests",
-            href: "#platform",
+            href: "#callback",
             description: "Adaptive, full-length, exam-timed",
             meta: "120+ tests",
           },
           {
             label: "SOP & LOR review",
-            href: "#platform",
+            href: "#callback",
             description: "Two editing rounds per document",
             meta: "48h turnaround",
           },
           {
-            label: "1-on-1 mentorship",
-            href: "#pricing",
-            description: "Sessions with a band 8+ trainer",
-            meta: "From ₹4,900",
+            label: "Business communication",
+            href: "#callback",
+            description: "Professional speaking and writing for the workplace",
+            meta: "Workplace English",
           },
         ],
       },
@@ -119,7 +114,6 @@ export const NAV_LINKS: NavLink[] = [
     },
   },
   { label: "Pricing", href: "#pricing" },
-  { label: "Results", href: "#stories" },
   { label: "Resources", href: "#faq" },
 ];
 
@@ -165,7 +159,7 @@ export const PROGRAMS: Program[] = [
     duration: "8 weeks",
     mockTests: 16,
     liveHours: 64,
-    priceFrom: 18999,
+    priceFrom: 5900,
     seatsLeft: 7,
     deliverables: [
       "Band-wise diagnostic and weekly progress report",
@@ -213,121 +207,121 @@ export const PROGRAMS: Program[] = [
     ],
   },
   {
-    id: "toefl-accelerator",
-    exam: "TOEFL iBT",
-    category: "english",
-    badge: "110+ track",
+    id: "dha-licensing",
+    exam: "DHA",
+    category: "healthcare",
+    badge: "Healthcare",
     tone: "blue",
-    title: "TOEFL iBT Accelerator",
+    title: "DHA Licensing Exam Prep",
     summary:
-      "Integrated-task focused coaching built for the shortened iBT format, with note-taking systems for every section.",
-    targetScore: "105 – 115",
+      "Specialty-wise MCQ practice for nurses, pharmacists, doctors and allied health professionals preparing for the Dubai Health Authority licensing exam.",
+    targetScore: "First-attempt pass",
     duration: "6 weeks",
-    mockTests: 12,
-    liveHours: 48,
-    priceFrom: 17499,
-    seatsLeft: 11,
+    mockTests: 10,
+    liveHours: 36,
+    priceFrom: 5900,
+    seatsLeft: 10,
     deliverables: [
-      "Integrated speaking and writing templates",
-      "Note-taking shorthand system with practice lectures",
-      "Vocabulary set of 900 academic words",
-      "Score-report reading and retake strategy",
+      "Specialty-wise MCQ bank with explained answers",
+      "Clinical scenario and case-based question practice",
+      "Eligibility, DataFlow and Sheryan application guidance",
+      "Timed full-length mocks with topic-wise score report",
     ],
     curriculum: [
       {
         week: "Week 1",
-        title: "Format and baseline",
+        title: "Eligibility and exam blueprint",
         points: [
-          "Full diagnostic across all four sections",
-          "Academic note-taking shorthand",
-          "Pacing targets per section",
+          "Licensing eligibility for your profession and experience",
+          "DataFlow verification and application checklist",
+          "Exam format, question style and baseline test",
         ],
       },
       {
         week: "Week 2–3",
-        title: "Reading and Listening accuracy",
+        title: "Core clinical review",
         points: [
-          "Inference, rhetorical purpose and summary questions",
-          "Lecture structure prediction drills",
-          "Timed sets with accuracy tracking",
+          "High-yield topics for your specialty",
+          "Patient safety, ethics and infection control",
+          "Pharmacology and clinical calculations",
         ],
       },
       {
         week: "Week 4–5",
-        title: "Integrated speaking and writing",
+        title: "Timed MCQ blocks",
         points: [
-          "Task 2–4 speaking response frames",
-          "Reading-listening synthesis essays",
-          "Academic discussion writing practice",
+          "Case-based questions under exam timing",
+          "Error log and weak-topic re-practice",
+          "Elimination technique for close options",
         ],
       },
       {
         week: "Week 6",
-        title: "Full simulations",
+        title: "Full mocks and booking",
         points: [
-          "Three back-to-back full-length mocks",
-          "Recorded speaking review with a trainer",
-          "Final score projection and retake plan",
+          "Full-length timed mock exams",
+          "Final revision of weak topics",
+          "Exam booking and test-day guidance",
         ],
       },
     ],
   },
   {
-    id: "pte-sprint",
-    exam: "PTE Academic",
-    category: "english",
-    badge: "Fastest result",
+    id: "prometric-gulf",
+    exam: "Prometric",
+    category: "healthcare",
+    badge: "Gulf licensing",
     tone: "violet",
-    title: "PTE Academic Sprint",
+    title: "Prometric Exam Prep (Gulf)",
     summary:
-      "Template-driven preparation tuned to the PTE scoring engine, with unlimited AI scoring on all 20 task types.",
-    targetScore: "79 – 90",
-    duration: "4 weeks",
-    mockTests: 14,
-    liveHours: 32,
-    priceFrom: 14999,
-    seatsLeft: 5,
+      "Preparation for the Prometric healthcare licensing exams used across the Gulf: DHA, DOH, MOH, SCFHS, QCHP, OMSB and NHRA.",
+    targetScore: "First-attempt pass",
+    duration: "6 weeks",
+    mockTests: 10,
+    liveHours: 36,
+    priceFrom: 5900,
+    seatsLeft: 8,
     deliverables: [
-      "Task-type templates for all 20 PTE items",
-      "Unlimited AI scoring on speaking and writing",
-      "Enabling-skills breakdown after each mock",
-      "Repeat-sentence and retell-lecture drill bank",
+      "Question bank mapped to your country's authority",
+      "Profession-specific practice for nurses, pharmacists and doctors",
+      "Eligibility and document verification guidance",
+      "Timed mocks in the Prometric test format",
     ],
     curriculum: [
       {
         week: "Week 1",
-        title: "Scoring engine and speaking",
+        title: "Authority and eligibility",
         points: [
-          "How content, fluency and pronunciation are scored",
-          "Read-aloud and repeat-sentence technique",
-          "Describe-image frameworks",
+          "Choosing the right authority for your target country",
+          "Eligibility, experience and document checklist",
+          "Exam format and baseline test",
         ],
       },
       {
-        week: "Week 2",
-        title: "Writing and reading",
+        week: "Week 2–3",
+        title: "Core subject review",
         points: [
-          "Summarise-written-text in one sentence",
-          "Essay template with scored practice",
-          "Reorder-paragraph and fill-in-the-blank logic",
+          "High-yield clinical topics for your profession",
+          "Patient safety, ethics and professional practice",
+          "Drug calculations and pharmacology",
         ],
       },
       {
-        week: "Week 3",
-        title: "Listening mastery",
+        week: "Week 4–5",
+        title: "Timed practice",
         points: [
-          "Write-from-dictation bank of 300 sentences",
-          "Highlight-correct-summary accuracy drills",
-          "Note-taking for retell lecture",
+          "Exam-timed MCQ blocks",
+          "Weak-topic re-practice from your error log",
+          "Strategy for scenario-based questions",
         ],
       },
       {
-        week: "Week 4",
-        title: "Mock marathon",
+        week: "Week 6",
+        title: "Mocks and exam day",
         points: [
-          "Five scored full mocks",
-          "Enabling-skills gap closure",
-          "Booking and test-centre strategy",
+          "Full-length Prometric-format mocks",
+          "Final revision plan",
+          "Booking and test-centre guidance",
         ],
       },
     ],
@@ -402,8 +396,13 @@ export const PROGRAM_CATEGORIES: {
   { id: "all", label: "All programs", blurb: "Everything we run, in one view" },
   {
     id: "english",
-    label: "English proficiency",
-    blurb: "IELTS, TOEFL and PTE",
+    label: "IELTS",
+    blurb: "IELTS Academic & General Training",
+  },
+  {
+    id: "healthcare",
+    label: "Healthcare licensing",
+    blurb: "DHA and Prometric exams",
   },
   {
     id: "counseling",
@@ -413,57 +412,8 @@ export const PROGRAM_CATEGORIES: {
 ];
 
 /* ------------------------------------------------------------------ */
-/* Eligibility calculator                                              */
+/* Counseling data                                                     */
 /* ------------------------------------------------------------------ */
-
-export type ExamScale = {
-  id: ExamId;
-  label: string;
-  min: number;
-  max: number;
-  step: number;
-  defaultCurrent: number;
-  defaultTarget: number;
-  /** points of improvement a focused week of prep typically delivers */
-  weeklyGain: number;
-  format: (value: number) => string;
-};
-
-export const EXAM_SCALES: ExamScale[] = [
-  {
-    id: "ielts",
-    label: "IELTS",
-    min: 4,
-    max: 9,
-    step: 0.5,
-    defaultCurrent: 6,
-    defaultTarget: 7.5,
-    weeklyGain: 0.2,
-    format: (v) => `Band ${v.toFixed(1)}`,
-  },
-  {
-    id: "toefl",
-    label: "TOEFL iBT",
-    min: 40,
-    max: 120,
-    step: 1,
-    defaultCurrent: 82,
-    defaultTarget: 105,
-    weeklyGain: 3.2,
-    format: (v) => `${Math.round(v)} / 120`,
-  },
-  {
-    id: "pte",
-    label: "PTE Academic",
-    min: 10,
-    max: 90,
-    step: 1,
-    defaultCurrent: 58,
-    defaultTarget: 79,
-    weeklyGain: 4,
-    format: (v) => `${Math.round(v)} / 90`,
-  },
-];
 
 export const INTAKES = [
   { id: "fall-2026", label: "Fall 2026", deadline: "Applications close Jan 2026" },
@@ -696,98 +646,6 @@ export const DESTINATIONS: Destination[] = [
   },
 ];
 
-/* ------------------------------------------------------------------ */
-/* Platform features                                                   */
-/* ------------------------------------------------------------------ */
-
-export const AI_EVALUATION = {
-  prompt:
-    "Some people believe universities should fund only subjects with clear job outcomes. Others say every field deserves support. Discuss both views and give your opinion.",
-  response:
-    "Funding decisions in higher education are increasingly contested. While there is a practical case for directing public money towards employable disciplines, I would argue that a narrow focus on immediate job outcomes underestimates how knowledge actually produces value...",
-  overall: 7.5,
-  criteria: [
-    {
-      label: "Task Achievement",
-      score: 7.5,
-      note: "Both views addressed with a clear position held throughout.",
-    },
-    {
-      label: "Coherence & Cohesion",
-      score: 8,
-      note: "Paragraphing is logical; linking devices used without overuse.",
-    },
-    {
-      label: "Lexical Resource",
-      score: 7,
-      note: "Good range, though two collocations are slightly imprecise.",
-    },
-    {
-      label: "Grammatical Range",
-      score: 7.5,
-      note: "Complex structures handled well; three article slips found.",
-    },
-  ],
-  fixes: [
-    "Replace 'underestimates how knowledge actually produces value' with a more precise academic phrase.",
-    "Add one concrete example in paragraph three to support the counter-argument.",
-    "Watch article use before abstract nouns such as 'research' and 'funding'.",
-  ],
-};
-
-export const MOCK_TEST_PREVIEW = {
-  section: "Reading · Passage 2",
-  timeRemaining: "18:42",
-  answered: 27,
-  total: 40,
-  palette: Array.from({ length: 40 }, (_, i) => ({
-    number: i + 1,
-    state:
-      i < 24
-        ? ("answered" as const)
-        : i < 27
-          ? ("flagged" as const)
-          : ("unseen" as const),
-  })),
-  analytics: [
-    { label: "Listening", score: 82, delta: "+9" },
-    { label: "Reading", score: 74, delta: "+14" },
-    { label: "Writing", score: 68, delta: "+6" },
-    { label: "Speaking", score: 79, delta: "+11" },
-  ],
-};
-
-export const COUNSELING_STEPS = [
-  {
-    id: "profile",
-    title: "Profile evaluation",
-    duration: "Week 1",
-    body: "Academics, backlogs, work experience and budget reviewed against your target intake so the plan starts from reality.",
-    deliverable: "Profile report with realistic score targets",
-  },
-  {
-    id: "shortlist",
-    title: "University shortlisting",
-    duration: "Week 2–3",
-    body: "Twelve universities split across ambitious, target and safe tiers, each with deadlines, fees and scholarship notes.",
-    deliverable: "Shortlist tracker with deadlines",
-  },
-  {
-    id: "documents",
-    title: "SOP & LOR editing",
-    duration: "Week 4–6",
-    body: "We build the narrative with you, brief your recommenders and run two editing rounds on every document.",
-    deliverable: "Submission-ready SOP, LORs and resume",
-  },
-  {
-    id: "visa",
-    title: "Visa & mock interviews",
-    duration: "Post-admit",
-    body: "Financial documentation checked line by line, followed by three recorded mock interviews with officer-style questioning.",
-    deliverable: "Visa file plus interview readiness score",
-  },
-];
-
 export const BENEFITS = [
   {
     title: "Learn from anywhere",
@@ -838,7 +696,7 @@ export const BENEFITS = [
 export type PlanTrack = "solo" | "tandem";
 
 export const PRICING_TRACKS: { id: PlanTrack; label: string; note: string }[] = [
-  { id: "solo", label: "1-on-1 sessions", note: "One trainer, one student" },
+  { id: "solo", label: "1-on-1 sessions", note: "IELTS · one trainer, one student" },
   { id: "tandem", label: "Tandem · group of 2", note: "Study with a friend. Priced per person" },
 ];
 
@@ -854,130 +712,12 @@ export type Plan = {
 };
 
 export const PLANS: Plan[] = [
-  { id: "solo-2w", track: "solo", name: "1-on-1 · 2 weeks", duration: "2 weeks", original: 6000, price: 4900, perPerson: false },
+  { id: "solo-2w", track: "solo", name: "1-on-1 · 2 weeks", duration: "2 weeks", original: 7000, price: 5900, perPerson: false },
   { id: "solo-1m", track: "solo", name: "1-on-1 · 1 month", duration: "1 month", original: 16000, price: 14900, perPerson: false, popular: true },
   { id: "solo-3m", track: "solo", name: "1-on-1 · 3 months", duration: "3 months", original: 45000, price: 40900, perPerson: false },
   { id: "tandem-2w", track: "tandem", name: "Tandem · 2 weeks", duration: "2 weeks", original: 5000, price: 3900, perPerson: true },
   { id: "tandem-1m", track: "tandem", name: "Tandem · 1 month", duration: "1 month", original: 10000, price: 8500, perPerson: true, popular: true },
   { id: "tandem-3m", track: "tandem", name: "Tandem · 3 months", duration: "3 months", original: 30000, price: 25000, perPerson: true },
-];
-
-/* ------------------------------------------------------------------ */
-/* Success stories                                                     */
-/* ------------------------------------------------------------------ */
-
-export type Story = {
-  id: string;
-  name: string;
-  city: string;
-  exam: string;
-  category: "english" | "counseling";
-  before: string;
-  after: string;
-  admit: string;
-  program: string;
-  quote: string;
-  weeks: number;
-  accent: "brand" | "blue" | "green" | "amber" | "violet";
-};
-
-export const STORIES: Story[] = [
-  {
-    id: "s1",
-    name: "Kashish Mehra",
-    city: "Delhi",
-    exam: "IELTS",
-    category: "english",
-    before: "6.5",
-    after: "8.0",
-    admit: "University of Edinburgh",
-    program: "MSc Data Science",
-    quote:
-      "Writing was stuck at 6 for months. The criterion-wise feedback told me exactly which band descriptor I was missing, and I stopped guessing what examiners wanted.",
-    weeks: 8,
-    accent: "brand",
-  },
-  {
-    id: "s2",
-    name: "Alok Nair",
-    city: "Kochi",
-    exam: "IELTS",
-    category: "english",
-    before: "6.0",
-    after: "7.5",
-    admit: "University of Waterloo",
-    program: "MEng Electrical",
-    quote:
-      "The speaking pods were the difference. Talking to a real partner four times a week fixed my fluency faster than any recording ever did.",
-    weeks: 7,
-    accent: "blue",
-  },
-  {
-    id: "s4",
-    name: "Vanshika Rao",
-    city: "Bengaluru",
-    exam: "PTE",
-    category: "english",
-    before: "62",
-    after: "86",
-    admit: "University of Melbourne",
-    program: "Master of IT",
-    quote:
-      "Unlimited AI scoring meant I could repeat describe-image twenty times in an evening and watch the fluency number climb.",
-    weeks: 4,
-    accent: "amber",
-  },
-  {
-    id: "s6",
-    name: "Ananya Deshpande",
-    city: "Nagpur",
-    exam: "TOEFL",
-    category: "english",
-    before: "88",
-    after: "112",
-    admit: "Technical University of Munich",
-    program: "MSc Informatics",
-    quote:
-      "The note-taking shorthand carried me through the integrated tasks. I walked out of the test knowing I had not missed a single lecture detail.",
-    weeks: 6,
-    accent: "blue",
-  },
-  {
-    id: "s8",
-    name: "Meher Kaur",
-    city: "Chandigarh",
-    exam: "Admissions",
-    category: "counseling",
-    before: "No shortlist",
-    after: "5 admits",
-    admit: "University College Dublin",
-    program: "MSc Business Analytics",
-    quote:
-      "I came in with a vague plan and a 6.5 band. The shortlist was honest about where I would and would not get in, and that honesty saved me four application fees.",
-    weeks: 16,
-    accent: "green",
-  },
-  {
-    id: "s9",
-    name: "Ibrahim Qureshi",
-    city: "Hyderabad",
-    exam: "IELTS",
-    category: "english",
-    before: "5.5",
-    after: "7.0",
-    admit: "University of Glasgow",
-    program: "MSc Project Management",
-    quote:
-      "Starting at 5.5 I assumed a year of work. The diagnostic put listening and reading first because those moved fastest, and the band followed in two months.",
-    weeks: 9,
-    accent: "amber",
-  },
-];
-
-export const STORY_FILTERS = [
-  { id: "all", label: "All results" },
-  { id: "english", label: "English proficiency" },
-  { id: "counseling", label: "Admissions counseling" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -997,7 +737,7 @@ export const FAQS: { category: FaqCategory; q: string; a: string }[] = [
   {
     category: "general",
     q: "What exactly is Isnora IELTS?",
-    a: "An online preparation platform for the tests that gate studying abroad — IELTS, TOEFL and PTE Academic — combined with an admissions desk that takes you from university shortlisting through to the visa interview.",
+    a: "An online preparation platform for the tests that gate studying abroad — IELTS, DHA and Prometric — combined with an admissions desk that takes you from university shortlisting through to the visa interview.",
   },
   {
     category: "general",
@@ -1027,7 +767,7 @@ export const FAQS: { category: FaqCategory; q: string; a: string }[] = [
   {
     category: "testprep",
     q: "How long does it usually take to hit my target?",
-    a: "A one-band IELTS gain typically takes six to eight weeks of consistent work; a 10-point PTE gain usually takes three to four. The calculator on this page gives you a timeline based on your own current and target scores.",
+    a: "A one-band IELTS gain typically takes six to eight weeks of consistent work; DHA and Prometric candidates usually need about six weeks. Book a free counseling call and we will map a timeline from your current and target scores.",
   },
   {
     category: "testprep",
@@ -1057,7 +797,7 @@ export const FAQS: { category: FaqCategory; q: string; a: string }[] = [
   {
     category: "abroad",
     q: "Which countries do you place students in?",
-    a: "The United States, United Kingdom, Canada, Australia, Germany and Ireland, with 38 partner universities across them.",
+    a: "The United States, United Kingdom, Canada, Australia, Germany and Ireland.",
   },
   {
     category: "abroad",
@@ -1146,7 +886,7 @@ export const COUNSELING_GOALS = [
   {
     id: "test",
     title: "Crack a test",
-    body: "I need a target score on IELTS, TOEFL or PTE Academic.",
+    body: "I need to clear IELTS, DHA or Prometric.",
   },
   {
     id: "admissions",
@@ -1181,15 +921,15 @@ export const TIME_SLOTS = [
 export const FOOTER_COLUMNS: { heading: string; links: string[] }[] = [
   {
     heading: "Test prep",
-    links: ["IELTS", "TOEFL iBT", "PTE Academic"],
+    links: ["IELTS", "DHA", "Prometric"],
   },
   {
     heading: "Services",
-    links: ["AI practice tests", "SOP & LOR review", "1-on-1 mentorship"],
+    links: ["AI practice tests", "SOP & LOR review", "Business communication"],
   },
   {
     heading: "Company",
-    links: ["About us", "Our trainers", "Student results", "Careers", "Contact", "Blog"],
+    links: ["About us", "Our trainers", "Careers", "Contact", "Blog"],
   },
 ];
 
@@ -1202,20 +942,7 @@ export const LEGAL_LINKS = [
 
 export const EXAM_OPTIONS = [
   "IELTS",
-  "TOEFL iBT",
-  "PTE Academic",
+  "DHA",
+  "Prometric",
   "Admissions counseling",
-];
-
-export const UNIVERSITY_LOGOS = [
-  "Edinburgh",
-  "Waterloo",
-  "Georgia Tech",
-  "TU Munich",
-  "Melbourne",
-  "UCD Dublin",
-  "Purdue",
-  "Manchester",
-  "UBC",
-  "Monash",
 ];

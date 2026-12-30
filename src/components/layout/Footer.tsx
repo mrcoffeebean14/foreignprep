@@ -10,7 +10,6 @@ import {
   MessageCircle,
   Globe,
   Users,
-  Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Section";
@@ -61,9 +60,9 @@ export function Footer() {
             </span>
 
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-              We coach students for IELTS, TOEFL and PTE Academic: AI practice tests
-              scored within the hour, 1-on-1 mentors who have sat the exams themselves,
-              and SOP &amp; LOR review when you are ready to apply.
+              We coach students for IELTS, DHA and Prometric: AI practice tests scored
+              within the hour, business communication training for the workplace, and
+              SOP &amp; LOR review when you are ready to apply.
             </p>
 
             <ul className="mt-7 space-y-3.5 text-sm">
@@ -210,17 +209,6 @@ export function Footer() {
               </li>
             ))}
           </ul>
-
-          <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/5 px-4 py-2 lg:self-auto">
-            <Star
-              className="h-4 w-4 fill-accent-amber text-accent-amber"
-              aria-hidden="true"
-            />
-            <span className="text-sm font-semibold text-white">{BRAND.rating}</span>
-            <span className="text-xs text-white/50">
-              {BRAND.reviewCount.toLocaleString("en-IN")} reviews
-            </span>
-          </div>
         </div>
 
         <p className="mt-6 text-xs leading-relaxed text-white/40">

@@ -10,17 +10,13 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 import { ToastViewport, type ToastItem } from "@/components/ui/Toast";
-import { AuthModal } from "@/components/modals/AuthModal";
 import { CounselingModal } from "@/components/modals/CounselingModal";
 import { CurriculumModal } from "@/components/modals/CurriculumModal";
 import { PlanModal } from "@/components/modals/PlanModal";
 import { DiagnosticQuizModal } from "@/components/modals/DiagnosticQuizModal";
 import type { Plan, Program } from "@/data/mockData";
 
-type AuthTab = "signin" | "signup";
-
 type AppContextValue = {
-  openAuth: (tab?: AuthTab) => void;
   openCounseling: () => void;
   openCurriculum: (program: Program) => void;
   openPlan: (plan: Plan) => void;
@@ -37,7 +33,6 @@ export function useApp() {
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [authTab, setAuthTab] = useState<AuthTab | null>(null);
   const [counselingOpen, setCounselingOpen] = useState(false);
   const [curriculum, setCurriculum] = useState<Program | null>(null);
   const [planState, setPlanState] = useState<Plan | null>(null);
@@ -61,7 +56,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<AppContextValue>(
     () => ({
-      openAuth: (tab: AuthTab = "signin") => setAuthTab(tab),
       openCounseling: () => setCounselingOpen(true),
       openCurriculum: (program: Program) => setCurriculum(program),
       openPlan: (plan: Plan) => setPlanState(plan),
@@ -74,16 +68,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   return (
     <AppContext.Provider value={value}>
       {children}
-
-      <AuthModal
-        open={authTab !== null}
-        initialTab={authTab ?? "signin"}
-        onClose={() => setAuthTab(null)}
-        onSuccess={(message) => {
-          setAuthTab(null);
-          toast(message);
-        }}
-      />
 
       <CounselingModal
         open={counselingOpen}

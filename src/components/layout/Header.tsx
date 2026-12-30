@@ -35,7 +35,7 @@ function Wordmark() {
 }
 
 export function Header() {
-  const { openAuth, openCounseling, openQuiz } = useApp();
+  const { openCounseling, openQuiz } = useApp();
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -235,13 +235,6 @@ export function Header() {
 
           <div className="hidden items-center gap-2 lg:flex">
             <ThemeToggle className="mr-1" />
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => openAuth("signin")}
-            >
-              Log In
-            </Button>
             <Button size="sm" onClick={openCounseling}>
               Book free counseling
             </Button>
@@ -391,16 +384,6 @@ export function Header() {
                 <ThemeToggle />
               </div>
               <div className="mt-6 space-y-3">
-                <Button
-                  variant="outline"
-                  fullWidth
-                  onClick={() => {
-                    setDrawerOpen(false);
-                    openAuth("signin");
-                  }}
-                >
-                  Log In
-                </Button>
                 <Button
                   fullWidth
                   onClick={() => {

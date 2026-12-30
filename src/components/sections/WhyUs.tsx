@@ -61,7 +61,7 @@ export function WhyUs() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
-          className="grid grid-cols-2 gap-4 lg:grid-cols-4"
+          className="grid gap-4 sm:grid-cols-3"
         >
           {TRUST_STATS.map((stat, i) => {
             const style = STAT_STYLES[i % STAT_STYLES.length];
